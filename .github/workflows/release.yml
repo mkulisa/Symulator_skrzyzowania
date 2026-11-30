@@ -24,7 +24,7 @@ jobs:
       - name: Run tests before release
         run: pytest
       - name: Build executable
-        run: pyinstaller --onefile --name "symulator-skrzyzowania-${{ github.ref_name }}" src/main.py
+        run: pyinstaller --onefile --paths src --name "symulator-skrzyzowania-${{ github.ref_name }}" src/main.py
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
