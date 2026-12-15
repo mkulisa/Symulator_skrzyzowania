@@ -38,7 +38,7 @@ class FixedTimeStrategy(TrafficStrategy):
 class AdaptiveStrategy(TrafficStrategy):
     """Strategia sterowania ruchem adaptacyjna"""
     def __init__(self,min_green_time:int=3)->None:
-        if min_green_duration <= 0:
+        if min_green_time <= 0:
             raise ValueError("Minimalny czas trwania zielonego światła musi być większy od zera")
         self.min_green_time=min_green_time
 
