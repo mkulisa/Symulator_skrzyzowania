@@ -30,3 +30,12 @@ def test_vehicle_string():
     bus = Bus("B1", "W")
     bus.tick()
     assert str(bus) == "[Bus:B1 | czekanie: 1s]"
+
+def test_vehicle_fields_are_read_only():
+    car = Car("C1", "N")
+    with pytest.raises(AttributeError):
+        car.direction = "S"
+    with pytest.raises(AttributeError):
+        car.vehicle_id = "X"
+    with pytest.raises(AttributeError):
+        car.waiting_time = 100

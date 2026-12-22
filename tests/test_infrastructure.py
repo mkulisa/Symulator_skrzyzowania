@@ -58,3 +58,12 @@ def test_lane_rejects_wrong_direction():
 
     with pytest.raises(InvalidDirectionError):
         lane.add_vehicle(car_south)
+
+def test_lane_and_light_direction_are_read_only():
+    lane = Lane("N")
+    with pytest.raises(AttributeError):
+        lane.direction = "S"
+    with pytest.raises(AttributeError):
+        lane.traffic_light.direction = "S"
+    with pytest.raises(AttributeError):
+        lane.traffic_light.state = LightState.GREEN

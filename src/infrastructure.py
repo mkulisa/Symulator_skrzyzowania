@@ -17,9 +17,12 @@ class TrafficLight:
         normalized = direction.strip().upper() if direction else ""
         if normalized not in Valid_Directions:
             raise InvalidDirectionError(f"Nieprawidłowy kierunek: {direction}")
-        self.direction=normalized
+        self._direction=normalized
         self._state=initial_state
         self._timer=0
+    @property
+    def direction(self)->str:
+        return self._direction
     @property
     def state(self)->LightState:
         return self._state
@@ -30,10 +33,10 @@ class TrafficLight:
     def is_green(self)->bool:
         return self.state==LightState.GREEN
     def set_state(self,new_state:LightState)->None:
-     """Ustawia nowy stan sygnalizatora świetlnego"""
-     if self._state != new_state:
-        self._state=new_state
-        self._timer=0
+        """Ustawia nowy stan sygnalizatora świetlnego"""
+        if self._state != new_state:
+            self._state=new_state
+            self._timer=0
 
     def tick(self)->None:
         """Zwiększa licznik czasu o 1"""
@@ -47,9 +50,12 @@ class Lane:
         normalized = direction.strip().upper() if direction else ""
         if normalized not in Valid_Directions:
             raise InvalidDirectionError(f"Nieprawidłowy kierunek: {direction}")
-        self.direction=normalized
-        self._traffic_light=TrafficLight(self.direction)
+        self._direction=normalized
+        self._traffic_light=TrafficLight(self._direction)
         self._queue:deque[Vehicle]=deque()
+    @property
+    def direction(self)->str:
+        return self._direction
     @property
     def traffic_light(self)->TrafficLight:
         return self._traffic_light
@@ -71,7 +77,7 @@ class Lane:
         if vehicle.direction != self.direction:
             raise InvalidDirectionError(f"Pojazd o kierunku {vehicle.direction} nie pasuje do pasa {self.direction}")
         self._queue.append(vehicle)
-    def release_vehicle(self)->Vehicle:
+    def release_vehicle(self)->Vehicle | None:
         """Wypuszcza pojazd z kolejki jeśli świeci się zielone światło"""
         if not self._traffic_light.is_green or self.is_empty:
             return None

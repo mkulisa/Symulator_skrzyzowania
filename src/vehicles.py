@@ -8,9 +8,15 @@ class Vehicle(ABC):
         if not direction or not direction.strip():
             raise InvalidDirectionError("Kierunek ruchu nie może być pusty.")
         
-        self.vehicle_id = vehicle_id
-        self.direction = direction.upper()
+        self._vehicle_id = vehicle_id
+        self._direction = direction.upper()
         self._waiting_time = 0  # Czas oczekiwania pojazdu w sekundach
+    @property
+    def vehicle_id(self) -> str:
+        return self._vehicle_id
+    @property
+    def direction(self) -> str:
+        return self._direction
     @property
     def waiting_time(self) -> int:
          return self._waiting_time
